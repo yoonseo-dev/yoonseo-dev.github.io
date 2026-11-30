@@ -406,3 +406,10 @@ main { position: relative; }
   .project, .project > .block:last-child, .issue:last-child { padding-bottom: 0; margin-bottom: 0; }
   .section--projects { padding-bottom: 0; }
 }
+/* print: break only between blocks, never mid-block */
+@media print {
+  #projects { break-before: page; }
+  .block, .issue, .roles li, .ux-gallery, .scenes { break-inside: avoid; }
+  .shead, .phead { break-after: avoid; }
+  .issue .evidence img { max-height: 220px; }
+}
