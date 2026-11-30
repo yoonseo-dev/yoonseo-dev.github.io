@@ -413,3 +413,26 @@ main { position: relative; }
   .shead, .phead { break-after: avoid; }
   .issue .evidence img { max-height: 220px; }
 }
+/* print: breathing room at the top/bottom of every page fragment */
+@media print {
+  .section, .section--projects { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-block: 48px 40px !important; }
+  .project { padding-top: 0; }
+  .phead { padding-top: 8px; }
+}
+@media print {
+  .block:has(.issues), .block:has(.ux-gallery), .block:has(.scenes) { break-inside: auto; }
+  .bullets li, .ux-gallery, .scenes { break-inside: avoid; }
+}
+@media print {
+  .block__body { display: block; }
+  .block__body > * + * { margin-top: 20px; }
+  .bullets { display: block; }
+  .bullets li + li { margin-top: 10px; }
+}
+@media print {
+  .block { display: flow-root; }
+  .block__label { float: left; width: 200px; }
+  .block__body { margin-left: 224px; }
+  .issues { display: block; }
+}
+@media print { .issue .evidence img { max-height: 150px; } }
