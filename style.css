@@ -377,3 +377,32 @@ main { position: relative; }
   .hero__id .hero__name { font-size: 64px; }
   .hero__photo { --h: calc(2 * 0.9 * 64px); }
 }
+
+/* print: tidy page breaks (force desktop grids, cap tall images) */
+@media print {
+  .container { padding-inline: 40px; }
+  .hero { min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; }
+  .hero > .container { width: 100%; }
+  .block { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+  .split { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .project:nth-child(even) .split { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .project:nth-child(even) .split > figure { order: -1; }
+  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ux-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .scenes li:first-child { grid-column: auto; }
+  .issue .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .issue { break-inside: auto; }
+  .issue > div, .issue figure, .scenes li, .ux-gallery li, figure { break-inside: avoid; }
+  .shot, .split figure img, .evidence img { max-height: 300px; width: auto; max-width: 100%; margin-inline: auto; object-fit: contain; }
+  .phones { max-width: 420px; }
+  .block, .project { padding-block: 16px; }
+  .section { padding-block: 32px; }
+}
+@media print {
+  .stack { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ux-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scenes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .project, .project > .block:last-child, .issue:last-child { padding-bottom: 0; margin-bottom: 0; }
+  .section--projects { padding-bottom: 0; }
+}
