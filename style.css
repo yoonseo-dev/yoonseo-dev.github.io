@@ -186,7 +186,7 @@ figcaption { margin-top: var(--space-12); font-size: 13px; line-height: 1.5; col
 .issue { counter-increment: issue; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-12) var(--space-24); padding: var(--space-24) 0; border-top: 1px solid var(--line-on-deep); }
 .issue:first-child { border-top: 0; padding-top: 0; }
 .issue::before { content: counter(issue, decimal-leading-zero); font-family: var(--font-display); font-size: 36px; line-height: 1; color: var(--ink-muted-on-deep); }
-.issue h4 { font: 700 19px/1.5 var(--font-body); margin-bottom: var(--space-12); }
+.issue h4, .section--workflow .issue h3 { font: 700 19px/1.5 var(--font-body); margin-bottom: var(--space-12); }
 .issue dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; font-size: 16px; line-height: 1.8; max-width: 42em; }
 .issue dd + dt { margin-top: var(--space-12); }
 .issue dt { display: flex; align-items: center; gap: var(--space-8); font: 700 13px/1.8 var(--font-body); letter-spacing: .1em; color: var(--ink-muted-on-deep); }
@@ -243,6 +243,14 @@ main { position: relative; }
 .flow .on-deep { stroke: var(--ink-on-deep); }
 .flow circle { fill: var(--accent-small); }
 
+/* ai workflow: 밝은 섹션이라 프로젝트(어두운 면)용 선·보조색을 밝은 면 값으로 바꾼다 */
+.section--workflow .block, .section--workflow .issue { border-top-color: var(--line); }
+.section--workflow .issue::before, .section--workflow .issue dt { color: var(--ink-muted); }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); list-style: none; margin: 0; padding: 0; }
+.metrics li { display: grid; gap: var(--space-8); align-content: start; padding: var(--space-24) 0 0; border-top: 1.5px solid var(--line-strong); }
+.metrics b { font-size: 56px; line-height: 1; color: var(--label); }
+.metrics span { font-size: 15px; line-height: 1.7; color: var(--ink-muted); }
+
 /* responsive */
 @media (max-width: 64rem) {
   .stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -253,7 +261,7 @@ main { position: relative; }
   .hero__grid, .about, .split, .project:nth-child(even) .split, .contact { grid-template-columns: minmax(0, 1fr); }
   .project:nth-child(even) .split > figure { order: 0; }
   .block { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
-  .roles, .ux-gallery, .scenes, .issue .evidence { grid-template-columns: minmax(0, 1fr); }
+  .roles, .ux-gallery, .scenes, .issue .evidence, .metrics { grid-template-columns: minmax(0, 1fr); }
   .history li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shead h2 { font-size: 48px; }
