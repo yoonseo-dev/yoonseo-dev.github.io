@@ -74,45 +74,11 @@
 
   <section class="section deep section--projects" id="projects" data-flow>
     <div class="container">
-      <div class="shead"><span class="shead__num">3</span><h2 class="display">Projects</h2><p class="muted">모아루틴, POPOL-ing, 클린룸 대시보드</p></div>
+      <div class="shead"><span class="shead__num">3</span><h2 class="display">Projects</h2><p class="muted">POPOL-ing, 모아루틴, 클린룸 대시보드</p></div>
       <ol class="projects">
-        <li class="project" id="p-moa">
-          <div class="phead">
-            <span class="phead__num">01</span>
-            <h3 class="display">Moaroutine</h3>
-            <span class="phead__meta">모아루틴 · 졸업작품 · 2인 팀 · 2026.10 - 운영 중</span>
-            <a class="gh" href="https://github.com/dynamicduo-daelim/habit_monster" target="_blank" rel="noopener noreferrer" aria-label="모아루틴 GitHub 저장소 열기"><img src="images/icons/github-light.svg" alt="" width="22" height="22">GitHub</a>
-          </div>
-          
-          <div class="block">
-            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Overview</span><b>개요</b></div>
-            <div class="block__body"><div class="split"><p class="lead">매일 챗봇에게 습관을 말하면 성실도 점수와 골드가 쌓이고, 그 보상으로 몬스터를 수집·성장시키는 게임형 습관 관리 앱입니다. Flutter 앱과 Spring Boot 서버로 구성돼 있으며, <strong>서버·DB·CI/CD·AI 대화 파이프라인을 전담해 운영 중</strong>입니다.</p>
-            <figure><div class="phones"><img src="images/moa-1.png" width="390" height="844" alt="모아루틴 홈 화면"><img src="images/moa-2.png" width="390" height="844" alt="모아루틴 챗봇 화면"><img src="images/moa-3.png" width="390" height="844" alt="모아루틴 공부 타이머 화면"></div><figcaption>홈, 챗봇, 공부 타이머</figcaption></figure></div></div>
-          </div>
-          
-          <div class="block">
-            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Stack</span><b>사용 기술 스택</b></div>
-            <div class="block__body"><ul class="pills"><li class="pill"><img src="images/icons/springboot.svg" alt="" width="16" height="16">Spring Boot</li><li class="pill"><img src="images/icons/java.svg" alt="" width="16" height="16">Java 21</li><li class="pill"><img src="images/icons/supabase.svg" alt="" width="16" height="16">PostgreSQL(Supabase)</li><li class="pill"><img src="images/icons/docker.svg" alt="" width="16" height="16">Docker</li><li class="pill"><img src="images/icons/githubactions.svg" alt="" width="16" height="16">GitHub Actions</li><li class="pill">AWS EC2</li><li class="pill"><img src="images/icons/nginx.svg" alt="" width="16" height="16">Nginx</li><li class="pill"><img src="images/icons/flutter.svg" alt="" width="16" height="16">Flutter</li><li class="pill"><img src="images/icons/googlegemini.svg" alt="" width="16" height="16">Gemini API</li></ul></div>
-          </div>
-          
-          <div class="block">
-            <div class="block__label"><span class="eyebrow"><span class="dot"></span>My role</span><b>내 역할</b></div>
-            <div class="block__body"><ul class="roles"><li><b>서버 API &amp; DB 설계</b><span>8개 도메인 스키마 분리, 51개 엔드포인트 구현, 골드 입출금 내역 기록(wallet_ledger)으로 재화를 관리하고, 동시 요청 시 잔액이 꼬이지 않게 DB 잠금 순서를 맞춰 처리</span></li><li><b>CI/CD &amp; 인프라 운영</b><span>GitHub Actions(서버·앱 CI 2개, EC2 수동 CD 1개), Nginx + HTTPS 구성, 배포 실패 시 자동 롤백 구조 구축</span></li><li><b>AI 파이프라인</b><span>사용자 발화 해석 → 습관 체크인 변환, 체크인 후 자유 대화 및 응답 숫자·형식 검증</span></li><li><b>앱-서버 연동</b><span>GameRepository 인터페이스, GameState 상태 관리, 토큰 만료 시 자동 재발급 재시도(ApiClient)</span></li></ul></div>
-          </div>
-          
-          <div class="block">
-            <div class="block__label"><span class="eyebrow"><span class="dot"></span>How it was built</span><b>간단한 개발 개요</b></div>
-            <div class="block__body"><p>앱은 GameRepository 인터페이스를 통해 서버와 통신하고, 점수 계산·연속 출석·확률 판정 같은 핵심 규칙은 모두 서버가 처리하도록 분리했습니다. 덕분에 앱 UI 수정 없이 서버 API를 붙이거나 시연 모드로 전환하기 쉬운 구조로 개발했습니다. DB 테스트는 H2 대신 Testcontainers 기반 실제 PostgreSQL 16을 띄워 트리거와 제약 조건까지 검증했습니다.</p></div>
-          </div>
-          
-          <div class="block">
-            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Trouble shooting</span><b>어려움과 해결 방법</b></div>
-            <div class="block__body"><ol class="issues"><li class="issue"><div><h4>브랜치 보호 설정 후 머지가 대기 상태로 멈춘 문제</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>테스트 통과 후에만 머지되도록 브랜치 보호를 걸었으나, 앱 파일만 수정한 PR에서 체크가 아예 생성되지 않아 머지가 막혔습니다.</dd><dt><span class="dot"></span>해결</dt><dd>PR 트리거의 paths 필터가 필수 체크 생성을 막고 있음을 파악해, PR 트리거에서만 paths를 제거하고 job 이름을 고정했습니다.</dd></dl></div></li><li class="issue"><div><h4>EC2-DB 간 리전 불일치로 인한 API 응답 지연</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>앱 버튼 클릭마다 응답이 수초씩 걸렸고, 1회 요청당 DB를 10회 안팎 오가는 구조에서 EC2(시드니)와 DB(도쿄)가 매번 왕복하고 있음을 확인했습니다.</dd><dt><span class="dot"></span>해결</dt><dd>pg_dump/pg_restore로 DB를 시드니 리전으로 이전해, 요청당 서버 처리 시간을 0.75초에서 0.31~0.42초로 단축했습니다.</dd></dl></div></li><li class="issue"><div><h4>CD 파이프라인 초기 4연속 실패 및 롤백 검증</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>첫 배포 자동화 구축 시 기본 브랜치 설정, IAM 정책 미연결, SSH 키 CRLF 혼입, EC2 authorized_keys 미등록 문제가 연달아 발생했습니다.</dd><dt><span class="dot"></span>해결</dt><dd>단계별 로그와 ssh-keygen -y 사전 검사로 원인을 분리해 해결했고, 배포 실패 상황을 가정해 일부러 오류 파일을 올려 본 뒤, 약 17초 만에 이전 정상 버전으로 자동 복구되는 것까지 검증했습니다.</dd></dl></div><div class="evidence"><figure><img class="shot" src="images/actions/cd-runs.png" alt="GitHub Actions CD Backend 실행 목록, 초기 실패 뒤 성공으로 바뀐 기록"><figcaption>CD Backend 실행 기록: #1~#8 실패와 취소 뒤 #9부터 성공</figcaption></figure><figure><img class="shot" src="images/actions/rollback-run.png" alt="rollback_drill 실행 결과, 60초 안에 401이 오지 않아 이전 jar로 되돌린 기록"><figcaption>rollback_drill(#8): 깨진 jar 배포 후 이전 jar로 자동 복귀</figcaption></figure></div></li><li class="issue"><div><h4>AI 응답의 문맥 이탈 및 타임아웃 문제</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>몬스터가 같은 인사를 반복하거나 5초 타임아웃으로 고정 대사가 출력되는 현상이 제보됐습니다.</dd><dt><span class="dot"></span>해결</dt><dd>14일 보관 로컬 로그(logs/talk.log)로 원인을 측정해 타임아웃과 프롬프트 규칙 부재를 구분했고, 모델 출력의 숫자·형식을 서버가 재검사해 오류 시 대본 대사로 대체하도록 보완했습니다.</dd></dl></div></li></ol></div>
-          </div>
-        </li>
         <li class="project" id="p-popol">
           <div class="phead">
-            <span class="phead__num">02</span>
+            <span class="phead__num">01</span>
             <h3 class="display">POPOL-ing</h3>
             <span class="phead__meta">포폴링 · 4인 팀 프로젝트 · 2026.11 - 진행 중</span>
             <a class="gh" href="https://github.com/App-Legend/POPOL-ing" target="_blank" rel="noopener noreferrer" aria-label="POPOL-ing GitHub 저장소 열기"><img src="images/icons/github-light.svg" alt="" width="22" height="22">GitHub</a>
@@ -153,6 +119,40 @@
           <div class="block">
             <div class="block__label"><span class="eyebrow"><span class="dot"></span>Trouble shooting</span><b>어려움과 해결 방법</b></div>
             <div class="block__body"><ol class="issues"><li class="issue"><div><h4>팀원 간 병목 현상 방지</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>4인이 동시에 개발할 때 환경·포트 모듈이 늦어지면 전체 실행(Runner)과 QA 파트가 모두 멈추는 구조였습니다.</dd><dt><span class="dot"></span>해결</dt><dd>실제 OS 연동 코드보다 계약 4종과 가짜 구현, 공통 약속 테스트를 먼저 PR로 머지해 다른 팀원들이 대기 없이 병렬 개발할 수 있게 했습니다.</dd></dl></div></li><li class="issue"><div><h4>OS 언어·권한에 따른 포트 점유자 오판</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>netstat의 문자열(LISTENING)은 OS 언어 설정에 따라 다르고, lsof는 권한 부족 시 다른 프로세스를 숨겨 정확한 판정이 어려웠습니다.</dd><dt><span class="dot"></span>해결</dt><dd>문자열 비교 대신 상대 주소 포트가 0인 구조적 사실로 판정하고, 확인 불가 시 빈 값이 아닌 null을 반환한 뒤 bind 테스트로 재확인하도록 바꿨습니다.</dd></dl></div></li><li class="issue"><div><h4>Compose 정리 시 타 프로젝트 데이터 삭제 위험</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>docker compose down -v 명령이 프로젝트 전체 볼륨까지 지울 위험이 있었습니다.</dd><dt><span class="dot"></span>해결</dt><dd>-p popoling-&lt;ID&gt;로 프로젝트를 격리하고 해당 항목만 rm --stop --force로 내리며, 볼륨 삭제(-v)와 프로젝트 외부 경로 접근을 차단하는 안전 규칙을 적용했습니다.</dd></dl></div></li></ol></div>
+          </div>
+        </li>
+        <li class="project" id="p-moa">
+          <div class="phead">
+            <span class="phead__num">02</span>
+            <h3 class="display">Moaroutine</h3>
+            <span class="phead__meta">모아루틴 · 졸업작품 · 2인 팀 · 2026.10 - 운영 중</span>
+            <a class="gh" href="https://github.com/dynamicduo-daelim/habit_monster" target="_blank" rel="noopener noreferrer" aria-label="모아루틴 GitHub 저장소 열기"><img src="images/icons/github-light.svg" alt="" width="22" height="22">GitHub</a>
+          </div>
+          
+          <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Overview</span><b>개요</b></div>
+            <div class="block__body"><div class="split"><p class="lead">매일 챗봇에게 습관을 말하면 성실도 점수와 골드가 쌓이고, 그 보상으로 몬스터를 수집·성장시키는 게임형 습관 관리 앱입니다. Flutter 앱과 Spring Boot 서버로 구성돼 있으며, <strong>서버·DB·CI/CD·AI 대화 파이프라인을 전담해 운영 중</strong>입니다.</p>
+            <figure><div class="phones"><img src="images/moa-1.png" width="390" height="844" alt="모아루틴 홈 화면"><img src="images/moa-2.png" width="390" height="844" alt="모아루틴 챗봇 화면"><img src="images/moa-3.png" width="390" height="844" alt="모아루틴 공부 타이머 화면"></div><figcaption>홈, 챗봇, 공부 타이머</figcaption></figure></div></div>
+          </div>
+          
+          <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Stack</span><b>사용 기술 스택</b></div>
+            <div class="block__body"><ul class="pills"><li class="pill"><img src="images/icons/springboot.svg" alt="" width="16" height="16">Spring Boot</li><li class="pill"><img src="images/icons/java.svg" alt="" width="16" height="16">Java 21</li><li class="pill"><img src="images/icons/supabase.svg" alt="" width="16" height="16">PostgreSQL(Supabase)</li><li class="pill"><img src="images/icons/docker.svg" alt="" width="16" height="16">Docker</li><li class="pill"><img src="images/icons/githubactions.svg" alt="" width="16" height="16">GitHub Actions</li><li class="pill">AWS EC2</li><li class="pill"><img src="images/icons/nginx.svg" alt="" width="16" height="16">Nginx</li><li class="pill"><img src="images/icons/flutter.svg" alt="" width="16" height="16">Flutter</li><li class="pill"><img src="images/icons/googlegemini.svg" alt="" width="16" height="16">Gemini API</li></ul></div>
+          </div>
+          
+          <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>My role</span><b>내 역할</b></div>
+            <div class="block__body"><ul class="roles"><li><b>서버 API &amp; DB 설계</b><span>8개 도메인 스키마 분리, 51개 엔드포인트 구현, 골드 입출금 내역 기록(wallet_ledger)으로 재화를 관리하고, 동시 요청 시 잔액이 꼬이지 않게 DB 잠금 순서를 맞춰 처리</span></li><li><b>CI/CD &amp; 인프라 운영</b><span>GitHub Actions(서버·앱 CI 2개, EC2 수동 CD 1개), Nginx + HTTPS 구성, 배포 실패 시 자동 롤백 구조 구축</span></li><li><b>AI 파이프라인</b><span>사용자 발화 해석 → 습관 체크인 변환, 체크인 후 자유 대화 및 응답 숫자·형식 검증</span></li><li><b>앱-서버 연동</b><span>GameRepository 인터페이스, GameState 상태 관리, 토큰 만료 시 자동 재발급 재시도(ApiClient)</span></li></ul></div>
+          </div>
+          
+          <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>How it was built</span><b>간단한 개발 개요</b></div>
+            <div class="block__body"><p>앱은 GameRepository 인터페이스를 통해 서버와 통신하고, 점수 계산·연속 출석·확률 판정 같은 핵심 규칙은 모두 서버가 처리하도록 분리했습니다. 덕분에 앱 UI 수정 없이 서버 API를 붙이거나 시연 모드로 전환하기 쉬운 구조로 개발했습니다. DB 테스트는 H2 대신 Testcontainers 기반 실제 PostgreSQL 16을 띄워 트리거와 제약 조건까지 검증했습니다.</p></div>
+          </div>
+          
+          <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>Trouble shooting</span><b>어려움과 해결 방법</b></div>
+            <div class="block__body"><ol class="issues"><li class="issue"><div><h4>브랜치 보호 설정 후 머지가 대기 상태로 멈춘 문제</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>테스트 통과 후에만 머지되도록 브랜치 보호를 걸었으나, 앱 파일만 수정한 PR에서 체크가 아예 생성되지 않아 머지가 막혔습니다.</dd><dt><span class="dot"></span>해결</dt><dd>PR 트리거의 paths 필터가 필수 체크 생성을 막고 있음을 파악해, PR 트리거에서만 paths를 제거하고 job 이름을 고정했습니다.</dd></dl></div></li><li class="issue"><div><h4>EC2-DB 간 리전 불일치로 인한 API 응답 지연</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>앱 버튼 클릭마다 응답이 수초씩 걸렸고, 1회 요청당 DB를 10회 안팎 오가는 구조에서 EC2(시드니)와 DB(도쿄)가 매번 왕복하고 있음을 확인했습니다.</dd><dt><span class="dot"></span>해결</dt><dd>pg_dump/pg_restore로 DB를 시드니 리전으로 이전해, 요청당 서버 처리 시간을 0.75초에서 0.31~0.42초로 단축했습니다.</dd></dl></div></li><li class="issue"><div><h4>CD 파이프라인 초기 4연속 실패 및 롤백 검증</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>첫 배포 자동화 구축 시 기본 브랜치 설정, IAM 정책 미연결, SSH 키 CRLF 혼입, EC2 authorized_keys 미등록 문제가 연달아 발생했습니다.</dd><dt><span class="dot"></span>해결</dt><dd>단계별 로그와 ssh-keygen -y 사전 검사로 원인을 분리해 해결했고, 배포 실패 상황을 가정해 일부러 오류 파일을 올려 본 뒤, 약 17초 만에 이전 정상 버전으로 자동 복구되는 것까지 검증했습니다.</dd></dl></div><div class="evidence"><figure><img class="shot" src="images/actions/cd-runs.png" alt="GitHub Actions CD Backend 실행 목록, 초기 실패 뒤 성공으로 바뀐 기록"><figcaption>CD Backend 실행 기록: #1~#8 실패와 취소 뒤 #9부터 성공</figcaption></figure><figure><img class="shot" src="images/actions/rollback-run.png" alt="rollback_drill 실행 결과, 60초 안에 401이 오지 않아 이전 jar로 되돌린 기록"><figcaption>rollback_drill(#8): 깨진 jar 배포 후 이전 jar로 자동 복귀</figcaption></figure></div></li><li class="issue"><div><h4>AI 응답의 문맥 이탈 및 타임아웃 문제</h4><dl><dt><span class="dot"></span>문제 발견</dt><dd>몬스터가 같은 인사를 반복하거나 5초 타임아웃으로 고정 대사가 출력되는 현상이 제보됐습니다.</dd><dt><span class="dot"></span>해결</dt><dd>14일 보관 로컬 로그(logs/talk.log)로 원인을 측정해 타임아웃과 프롬프트 규칙 부재를 구분했고, 모델 출력의 숫자·형식을 서버가 재검사해 오류 시 대본 대사로 대체하도록 보완했습니다.</dd></dl></div></li></ol></div>
           </div>
         </li>
         <li class="project" id="p-clean">
