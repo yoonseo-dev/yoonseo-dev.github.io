@@ -444,3 +444,6 @@ main { position: relative; }
   .issues { display: block; }
 }
 @media print { .issue .evidence img { max-height: 150px; } }
+
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
