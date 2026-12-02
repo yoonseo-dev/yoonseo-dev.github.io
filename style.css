@@ -164,7 +164,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .block__label .eyebrow { display: flex; align-items: center; gap: var(--space-8); }
 .block__label b { font: 700 20px/1.35 var(--font-body); }
 .block__body { display: grid; gap: var(--space-24); min-width: 0; }
-.lead { font: 400 20px/1.75 var(--font-body); max-width: 34em; }
+.lead { font: 400 17px/1.8 var(--font-body); max-width: 34em; }
 .block__body > p { font-size: 17px; max-width: 42em; }
 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-48); align-items: center; }
