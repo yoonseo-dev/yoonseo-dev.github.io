@@ -96,6 +96,11 @@
           </div>
           
           <div class="block">
+            <div class="block__label"><span class="eyebrow"><span class="dot"></span>My role</span><b>내 역할</b></div>
+            <div class="block__body"><ul class="roles"><li><b>앱 화면 UI/UX 설계</b><span>개발 홈, 프로젝트 실행 중, 일부 실패, 환경 점검 등 주요 화면의 구성과 흐름을 직접 설계하고 시안 제작</span></li><li><b>핵심 계약(인터페이스) 설계</b><span>팀 병렬 개발을 위한 4종 계약(PortProbe, HttpProbe, EnvChecker, ItemLauncher)과 가짜(Fake) 구현·약속 테스트 선행 제작</span></li><li><b>환경·네트워크 점검(checks)</b><span>TCP 연결 확인, OS 언어·권한에 무관한 포트 점유 프로세스 탐지, 개발 도구/Docker 데몬 점검(SystemEnvChecker)</span></li><li><b>Compose &amp; 원격 제어(compose)</b><span>등록된 프로젝트 단위로 격리된 Docker Compose 실행·종료·로그 조회 및 원격 서비스 연결 확인</span></li><li><b>실행 환경 비교(EnvDiff)</b><span>마지막 성공 시점과 현재 환경(도구 버전·이미지 태그·Git 커밋)의 차이를 추출해 실패 원인 분석 재료로 제공</span></li></ul></div>
+          </div>
+          
+          <div class="block">
             <div class="block__label"><span class="eyebrow"><span class="dot"></span>How it was built</span><b>간단한 개발 개요</b></div>
             <div class="block__body"><p>core/ 패키지에 인터페이스와 테스트 규약을 먼저 두고, checks/·compose/ 등 기능 패키지는 서로 참조하지 않고 core/만 의존하도록 계층을 나눴습니다. CI에서 import 규칙을 자동 검사해 패키지 경계가 깨지지 않게 유지했습니다.</p></div>
           </div>
