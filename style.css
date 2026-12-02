@@ -477,3 +477,5 @@ main { position: relative; }
 @media (prefers-reduced-motion: reduce) { .plogo *, .plogo { animation: none !important; } .plogo__lean { transform: rotate(12deg); } }
 .live__frame { position: relative; aspect-ratio: 1440 / 1085; overflow: hidden; border-radius: var(--radius-card); background: #14161b; }
 .live__frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 1085px; border: 0; transform-origin: 0 0; pointer-events: none; }
+
+.phones img { aspect-ratio: 1021 / 2000; object-fit: cover; height: auto; }
