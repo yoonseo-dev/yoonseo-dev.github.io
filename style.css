@@ -450,3 +450,30 @@ main { position: relative; }
 
 .lead .para { display: block; }
 .lead .para + .para { margin-top: 1em; }
+
+/* POPOL-ing 달리는 로고 + 홈 라이브 시안 */
+.plogo { height: 1.02em; width: auto; margin-left: .2em; vertical-align: -.08em; overflow: visible; }
+.plogo__speed line, .plogo__leg line { stroke-linecap: round; }
+.plogo__speed line { stroke: #5B6270; stroke-width: 2; }
+.plogo__leg line { stroke: #E4572E; stroke-width: 3.4; }
+.plogo g, .plogo__body { transform-box: view-box; }
+.plogo__lean { transform-origin: 22px 46px; animation: pl-lean .3s .7s ease-out both; }
+.plogo__body { animation: pl-in .6s cubic-bezier(.34,1.56,.64,1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.plogo__leg--a { transform-origin: 18px 46px; animation: pl-grow .3s .75s ease-out both, pl-swing-a .36s 1.05s linear infinite; }
+.plogo__leg--b { transform-origin: 23px 46px; animation: pl-grow .3s .75s ease-out both, pl-swing-b .36s 1.05s linear infinite; }
+.plogo__eye { transform-origin: 39px 14px; animation: pl-eye .3s .8s cubic-bezier(.34,1.56,.64,1) both; }
+.plogo__bob { animation: pl-bob .36s 1.05s linear infinite; }
+.plogo__speed line { opacity: 0; animation: pl-speed .36s 1.05s linear infinite; }
+.plogo__speed line:nth-child(2) { animation-delay: 1.05s; animation-delay: calc(1.05s - .12s); }
+.plogo__speed line:nth-child(3) { animation-delay: calc(1.05s - .24s); }
+@keyframes pl-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes pl-lean { to { transform: rotate(12deg); } }
+@keyframes pl-grow { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pl-eye { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pl-swing-a { 0%,50%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes pl-swing-b { 0%,50%,100% { transform: rotate(0); } 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+@keyframes pl-bob { 0%,50%,100% { transform: translateY(0); } 25%,75% { transform: translateY(-3px); } }
+@keyframes pl-speed { 0% { opacity: 0; transform: translateX(6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(-8px); } }
+@media (prefers-reduced-motion: reduce) { .plogo *, .plogo { animation: none !important; } .plogo__lean { transform: rotate(12deg); } }
+.live__frame { position: relative; aspect-ratio: 1440 / 1085; overflow: hidden; border-radius: var(--radius-card); background: #14161b; }
+.live__frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 1085px; border: 0; transform-origin: 0 0; pointer-events: none; }

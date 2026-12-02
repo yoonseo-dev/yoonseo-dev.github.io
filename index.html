@@ -79,7 +79,7 @@
         <li class="project" id="p-popol">
           <div class="phead">
             <span class="phead__num">01</span>
-            <h3 class="display">POPOL-ing</h3>
+            <h3 class="display">POPOL-ing<svg class="plogo" viewBox="-8 0 56 60" aria-hidden="true" focusable="false"><g class="plogo__bob"><g class="plogo__speed"><line x1="1" y1="24" x2="8" y2="24"/><line x1="0" y1="32" x2="9" y2="32"/><line x1="3" y1="40" x2="6" y2="40"/></g><g class="plogo__lean"><g class="plogo__body"><path fill="#E4572E" transform="translate(6 2) scale(.2)" d="M53 210V100A75 75 0 1 1 128 175A19 19 0 0 1 128 137A37 37 0 1 0 91 100V210A19 19 0 0 1 53 210Z"/></g><g class="plogo__leg plogo__leg--a"><line x1="18" y1="46" x2="13" y2="56"/></g><g class="plogo__leg plogo__leg--b"><line x1="23" y1="46" x2="30" y2="55"/></g><g class="plogo__eye"><circle cx="39" cy="14" r="2.6" fill="#fff"/><circle cx="39.9" cy="14" r="1.3" fill="#16181D"/></g></g></g></svg></h3>
             <span class="phead__meta">포폴링 · 4인 팀 프로젝트 · 2026.11 - 진행 중</span>
             <a class="gh" href="https://github.com/App-Legend/POPOL-ing" target="_blank" rel="noopener noreferrer" aria-label="POPOL-ing GitHub 저장소 열기"><img src="images/icons/github-light.svg" alt="" width="22" height="22">GitHub</a>
           </div>
@@ -87,7 +87,7 @@
           <div class="block">
             <div class="block__label"><span class="eyebrow"><span class="dot"></span>Overview</span><b>개요</b></div>
             <div class="block__body"><div class="split"><p class="lead"><span class="para">로컬에 흩어진 프로젝트를 한곳에 등록해 두고, 시간이 지나도 버튼 하나로 다시 실행할 수 있게 관리하는 Flutter 데스크톱 앱(macOS·Windows)입니다.</span><span class="para">폴더를 등록하면 기술 스택·DB·API 구성과 실행 방법을 자동으로 파악하고, 여러 서비스를 의존 순서대로 한 번에 실행·종료합니다.</span><span class="para">실행 전에는 포트 충돌·필요한 도구 설치 여부·Docker 연결을 점검하고, 마지막으로 성공한 실행 환경과 지금 환경을 비교해 "왜 안 켜지는지"를 찾을 근거를 줍니다.</span><span class="para">로그·헬스체크·Git 브랜치 흐름과 CI 결과를 한 화면에서 보고, 실행 실패·CI 실패 원인 분석과 코드 점검은 Gemini API로 돕습니다.</span></p>
-            <figure><img class="shot" src="images/popol-1.png" width="1924" height="955" alt="POPOL-ing 헬스체크 화면"><figcaption>실제 앱의 헬스체크 화면(Windows)</figcaption></figure></div></div>
+            <figure class="live"><div class="live__frame"><iframe src="images/popol-ux/home-live.html" title="POPOL-ing 개발 홈 화면 (운동장 실시간 패널 포함)" tabindex="-1" scrolling="no"></iframe></div><figcaption>개발 홈 화면 — 오른쪽 운동장 패널에서 프로젝트 상태가 실시간으로 움직입니다</figcaption></figure></div></div>
           </div>
           
           <div class="block">
@@ -367,6 +367,9 @@ window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const 
   box.addEventListener('click', (e) => { if (e.target === box) close(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
 })();
+</script>
+<script>
+(function(){var fs=document.querySelectorAll('.live__frame');if(!fs.length)return;function fit(){fs.forEach(function(f){var i=f.firstElementChild;i.style.transform='scale('+(f.clientWidth/1440)+')';});}fit();addEventListener('resize',fit);if(window.ResizeObserver)fs.forEach(function(f){new ResizeObserver(fit).observe(f);});})(); /* fitLive */
 </script>
 </body>
 </html>
