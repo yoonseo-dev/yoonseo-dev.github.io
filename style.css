@@ -211,6 +211,14 @@ figcaption { margin-top: var(--space-12); font-size: 13px; line-height: 1.5; col
 .scenes b { display: block; margin-top: var(--space-12); font: 700 17px/1.5 var(--font-body); }
 .scenes span { font-size: 15px; color: var(--ink-muted-on-deep); }
 
+/* sub project */
+.project--sub { padding-block: var(--space-48) 0; }
+.phead__title { display: grid; gap: 6px; }
+.project--sub .phead h3 { font-size: clamp(36px, 4.5vw, 56px); }
+.gh-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.gh-links .gh { margin-left: 0; }
+@media (max-width: 52rem) { .gh-links { margin-left: 0; } }
+
 /* history */
 .history { list-style: none; margin: 0; padding: 0; }
 .history li { display: grid; grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-24); align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -377,6 +385,7 @@ main { position: relative; }
 [data-theme="noir"] #p-moa    { --pj: var(--holo-peach); }
 [data-theme="noir"] #p-popol  { --pj: var(--holo-lilac); }
 [data-theme="noir"] #p-clean  { --pj: var(--holo-sky); }
+[data-theme="noir"] #p-treeplan { --pj: var(--holo-teal); }
 [data-theme="noir"] .project .phead__num, [data-theme="noir"] .project .issue::before { color: var(--pj); }
 @media print { #about::before { display: none; } }
 
